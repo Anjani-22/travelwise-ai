@@ -20,6 +20,8 @@ Use Node's test runner and strict assertions in `*.test.mjs`. Include new test f
 
 ## Commits and pull requests
 
+Target `Anjani-22/travelwise-ai` on GitHub. Check remote changes first. Before any commit or push, summarize the files, branch and planned actions, then ask once for explicit approval covering that batch. Wait for approval. Never auto-commit or auto-push.
+
 This starter has no commit history. Use short imperative subjects such as `Fix shared cab calculation`. Describe the change, link relevant issues, record test results and attach screenshots for UI changes.
 
 ## Data and security
