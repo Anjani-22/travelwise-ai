@@ -11,34 +11,120 @@ section,article{background:white;border:1px solid #d6e4df;border-radius:18px;pad
 label{font-size:14px;font-weight:600}input,select,button{font:inherit;padding:11px;border:1px solid #bdcfca;border-radius:9px;background:white;color:inherit}
 input,select{width:100%;margin-top:5px;min-width:0}button{cursor:pointer;font-weight:600;margin:6px 4px 0 0}
 .primary{background:#075f51;color:white}article:first-child{border:2px solid #07846f;background:#e1fff1}h2,h3{margin:0 0 12px}p{margin:8px 0 16px}
+
+body{margin:0 auto 60px;background:#f6f6ee}
+header,nav,.actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header{height:76px;font-size:22px;letter-spacing:-1px}
+header span,summary{color:#007664}
+.hero{background:#d9efe6;position:relative;overflow:hidden;padding:45px 4% 80px;border-radius:24px}
+svg{position:absolute;bottom:0;right:0;width:52%}
+h1{font:normal clamp(38px,5vw,60px)/1.1 Georgia;letter-spacing:-2px}
+.hero div{position:relative}
+form{position:relative;margin:-60px 2% 0;background:white;padding:clamp(18px,3vw,36px);border-radius:20px;box-shadow:0 10px 36px #12393210}
+.grid,.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0}
+.route{grid-template-columns:1fr auto 1fr;align-items:end}
+label{min-width:0}
+input,select{font:500 16px system-ui;min-height:48px;display:block}
+nav div{background:#edf3ef;padding:4px;border-radius:12px}
+nav button{margin:0;border:0;background:transparent;font-size:14px}
+[aria-pressed=true],.primary{background:#006858;color:white}
+.primary{padding:14px 22px}
+details{padding:20px 0;border-block:1px solid #dae4df}
+summary{cursor:pointer;font-weight:600}
+.actions{margin-top:18px}
+p,nav span,.actions span{color:#506964;font-size:14px}
+:focus-visible{outline:3px solid #dc8626;outline-offset:2px}
+#results,h2{overflow-wrap:anywhere;margin-top:18px}
+@media(max-width:760px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{padding:24px 5% 135px}
+svg{width:340px}
+}
+@media(max-width:540px){
+.grid,.route{grid-template-columns:100%;gap:12px}
+.route{gap:0}
+#swap{justify-self:end;margin:4px 0 -24px;transform:rotate(90deg);padding:6px 10px}
+.primary{width:100%}
+header small{font-size:11px}
+}
 </style>
-<small>TRAVELWISE &nbsp; / &nbsp; INDIA</small>
-<h1>Make the most of your time.</h1>
-<p>Compare your own door-to-door quotes. No live search or booking. All times in IST.</p>
+<header><b>◈ Travel<span>Wise</span></b><small>INDIA · IST</small></header>
+<div class="hero">
+<svg aria-hidden="true" viewBox="0 0 540 260">
+<circle cx="345" cy="87" r="63" fill="#ffbd68"/>
+<path fill="#9acbc1" d="M0 260L133 106 198 145 266 97 363 161 495 52 540 99V260Z"/>
+<path fill="#529d91" d="M0 260Q103 114 254 156T540 103V260"/>
+<path fill="#16625d" d="M0 260Q106 168 304 190T540 139V260"/>
+<path stroke="#123e40" stroke-width="9" d="M64 188H540M154 188V260M290 188V260M426 188V260"/>
+<path fill="#fff5d7" d="M109 183Q128 154 164 154H540V183Z"/>
+<path fill="#ee7343" d="M111 179H540V184H108ZM135 162L153 160 145 171H122Z"/>
+<rect x="161" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="182" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="203" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="224" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="245" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="266" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="287" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="308" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="329" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="350" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="371" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="392" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="413" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="434" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="455" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="476" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="497" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<rect x="518" y="161" width="14" height="10" rx="2" fill="#143f42"/>
+<path stroke="#134949" stroke-width="3" fill="none" d="M241 154V184M367 154V184M493 154V184M148 66q10 0 15 8 4-9 14-10M185 48q8 0 12 6 3-7 12-8"/>
+</svg>
+<div><small>TRIP PLANNER</small><h1>Where to next?</h1>
+<p>Compare group costs and time away from work.</p></div></div>
 <form id="trip">
-<section class="grid">
-<label>From<input required name="origin" placeholder="City, state"></label>
-<label>To<input required name="destination" placeholder="City, state"></label>
-<label>People<input required type="number" min="1" value="1" name="people"></label>
-<label>Group budget ₹ (optional)<input type="number" min="0" name="budget"></label>
-<label>Arrive by<input type="datetime-local" required name="deadline"></label>
-<label>Return departure (blank for one way)<input type="date" name="returnDay"></label>
-<label>Daily work starts (0–23)<input required name="start" type="number" min="0" max="23" value="9"></label>
-<label>Daily work ends (1–24)<input required name="end" type="number" min="1" max="24" value="18"></label>
-<label>Group value per work hour ₹<input required name="rate" type="number" min="0" value="500"></label>
-</section>
-<h2>Travel options</h2>
-<p>Add each complete journey in one direction. Include transfers in the times and enter shared expenses once. Check seats for everyone before comparing.</p>
+<div id="plan">
+<nav><div><button type="button" id="round" aria-pressed="true">Round trip</button><button type="button" id="single" aria-pressed="false">One way</button></div><span>1 of 2 · Trip details</span></nav>
+<div class="route">
+<label>From<input required name="origin" placeholder="Departure city"></label>
+<button type="button" id="swap" aria-label="Swap cities">⇄</button>
+<label>To<input required name="destination" placeholder="Destination city"></label>
+</div>
+<div class="grid">
+<label>Departure<input required name="leave" type="date"></label>
+<label id="returnLabel">Return<input required name="returnDay" type="date"></label>
+<label>Date flexibility<select name="flex"><option value="0">Exact dates</option><option value="1">± 1 day</option><option value="2">± 2 days</option><option value="3">± 3 days</option></select></label>
+<label>Passengers<input required type="number" min="1" value="1" name="people"></label>
+<label>Total budget (₹)<input type="number" min="0" name="budget" placeholder="No limit"></label>
+<label>Preferred mode<select name="preferred"><option value="">Any mode</option><option>Train</option><option>Flight</option><option>Bus</option><option>Mixed</option></select></label>
+</div>
+<details><summary>Work hours, sleep &amp; comfort</summary>
+<div class="grid">
+<label>Work starts<input required name="start" type="time" value="09:00"></label>
+<label>Work ends<input required name="end" type="time" value="18:00"></label>
+<label>Group work value (₹/hour)<input required name="rate" type="number" min="0" value="500"></label>
+<label>Sleep starts<input required name="bed" type="time" value="23:00"></label>
+<label>Wake up<input required name="wake" type="time" value="07:00"></label>
+<label>Preferred comfort<select name="comfort"><option value="">Any comfort</option><option>Basic</option><option>Standard</option><option>Premium</option></select></label>
+<label>Arrive by (optional)<input type="datetime-local" name="deadline"></label>
+</div>
+<p>Daily hours apply every day. Ranking adds the value of missed work to the price. Set work value to zero to rank by price.</p>
+</details>
+<div class="actions"><span>Use your own quotes. Live fares are unavailable.</span><button class="primary">Add travel quotes →</button></div>
+</div>
+<div id="quotes" hidden>
+<nav><button type="button" id="edit">← Edit trip</button><span>2 of 2 · Travel quotes</span></nav>
+<h2 id="route"></h2><p id="dates"></p>
+<p>Include transfers in each direction. Count shared costs once per journey. Verify seats for your group. Mode and comfort break ranking ties.</p>
 <div id="legs"></div>
-<button type="button" id="add">+ Add option</button>
-<button class="primary">Compare journeys →</button>
+<div class="actions"><button type="button" id="add">+ Add option</button>
+<button class="primary">Compare journeys →</button></div>
+</div>
 </form>
-<p>Ranking adds the value of missed work to the price. Every day uses the same work hours. Set the hourly value to zero to sort by price.</p>
 <div id="results" aria-live="polite"></div>
 <template id="row">
 <section><div class="grid">
 <label>Direction<select name="direction"><option>Outbound</option><option>Return</option></select></label>
 <label>Mode<select name="mode"><option>Train</option><option>Flight</option><option>Mixed</option><option>Bus</option></select></label>
+<label>Comfort<select name="level"><option>Unknown</option><option>Basic</option><option>Standard</option><option>Premium</option></select></label>
 <label>Leave door<input required type="datetime-local" name="depart"></label>
 <label>Reach door<input required type="datetime-local" name="arrive"></label>
 <label>Fare per person ₹<input required type="number" min="0" name="fare"></label>
