@@ -1,25 +1,48 @@
-export function rank(legs, people, budget, deadline, start, end, round, returnDay, rate) {
-  function workMinutes(a,b) {
-    let total=0
-    for(let d=Math.floor(a/86400000)*86400000;d<b;d+=86400000)
-      total+=Math.max(0,Math.min(b,d+end*3600000)-Math.max(a,d+start*3600000))/60000
-    return total
+const day = 86400000
+const time = value => Date.parse(value + 'Z') // Uniform IST wall clock
+
+function overlap(a, b, start, end) {
+  if (start == null || end == null) return 0
+  const begin = Math.round(start * 60)
+  const finish = Math.round(end * 60) + (end < start ? 1440 : 0)
+  // Include the previous evening for shifts crossing midnight.
+  function accumulated(t) {
+    const minutes = t / 60000 - begin
+    const days = Math.floor(minutes / 1440)
+    const length = finish - begin
+    return days * length + Math.min(minutes - days * 1440, length)
   }
-  const time=s=>Date.parse(s+'Z') // Compare IST wall clocks on one uniform timeline
-  const options=legs.map(l=>{
-    const a=time(l.depart), b=time(l.arrive)
-    if(!(b>a)) throw Error('Each arrival must follow its departure.')
-    return {...l,a,b,cost:l.fare*people+l.shared,minutes:workMinutes(a,b)}
+  return accumulated(b) - accumulated(a)
+}
+
+export function rank(legs, people, budget, deadline, start, end, round, returnDay, rate, prefs = {}) {
+  if (!Number.isSafeInteger(people) || people < 1) throw Error('Check passenger count.')
+  const within = (leg, date) => !date ||
+    Math.abs(Date.parse(leg.depart.slice(0, 10)) - Date.parse(date)) <= (prefs.flex || 0) * day
+  const options = legs.map(leg => {
+    const a = time(leg.depart)
+    const b = time(leg.arrive)
+    if (!(b > a)) throw Error('Each arrival must follow its departure.')
+    const matches = Number(!!prefs.preferred && leg.mode === prefs.preferred) +
+      Number(!!prefs.comfort && leg.level === prefs.comfort)
+    return {
+      ...leg, a, b, matches, cost: leg.fare * people + leg.shared,
+      minutes: overlap(a, b, start, end),
+      sleep: overlap(a, b, prefs.bed, prefs.wake)
+    }
   })
-  const returns=round?options.filter(l=>l.back && l.depart.startsWith(returnDay)):[null]
-  const results=[]
-  for(const out of options.filter(l=>!l.back && l.b<=time(deadline))){
-    for(const back of returns){
-      if(back && back.a<=out.b) continue
-      const cost=out.cost+(back?.cost||0)
-      const minutes=out.minutes+(back?.minutes||0)
-      if(cost<=budget) results.push({out,back,cost,minutes,score:cost+rate*minutes/60})
+  const returns = round ? options.filter(l => l.back && returnDay && within(l, returnDay)) : [null]
+  const results = []
+  for (const out of options) {
+    if (out.back || !within(out, prefs.leave) || (deadline && out.b > time(deadline))) continue
+    for (const back of returns) {
+      if (back && back.a <= out.b) continue
+      const cost = out.cost + (back?.cost || 0)
+      const minutes = out.minutes + (back?.minutes || 0)
+      const sleep = out.sleep + (back?.sleep || 0)
+      const matches = out.matches + (back?.matches || 0)
+      if (cost <= budget) results.push({out, back, cost, minutes, sleep, matches, score: cost + rate * minutes / 60})
     }
   }
-  return results.sort((a,b)=>a.score-b.score||a.cost-b.cost||a.minutes-b.minutes)
+  return results.sort((a, b) => a.score - b.score || b.matches - a.matches || a.cost - b.cost || a.minutes - b.minutes)
 }
